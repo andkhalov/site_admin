@@ -1,0 +1,15 @@
+[Unit]
+Description=Admin Agent Telegram Bot
+After=network.target
+
+[Service]
+User=debian
+Group=debian
+WorkingDirectory=/home/debian/admin_agent_proj/admin_gent
+ExecStart=/home/debian/admin_agent_proj/admin_gent/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+Environment="PYTHONUNBUFFERED=1"
+
+[Install]
+WantedBy=multi-user.target
